@@ -166,7 +166,8 @@
             color: #ff80b5;
             font-size: 20px;
             pointer-events: none;
-            z-index: 1;
+            z-index: 3;
+            filter: drop-shadow(0 2px 6px rgba(34, 0, 48, 0.4));
             animation: floatUp linear forwards;
         }
 
@@ -197,6 +198,13 @@
             }
         }
 
+        @keyframes floatUpMobile {
+            to {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+
         @keyframes cheerUp {
             0% { opacity: 0; transform: translate(-50%, 0) scale(0.85); }
             12%, 70% { opacity: 1; }
@@ -222,6 +230,20 @@
         .sparkle {
             color: #ffd1e5;
             font-size: 20px;
+            margin: 18px 0 0;
+            letter-spacing: 8px;
+            filter: drop-shadow(0 0 8px rgba(255, 202, 234, 0.55));
+        }
+
+        .birthday-icons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: clamp(12px, 4vw, 22px);
+            margin-top: 20px;
+            font-size: clamp(28px, 8vw, 38px);
+            line-height: 1.2;
+            filter: drop-shadow(0 3px 8px rgba(255, 120, 190, 0.35));
         }
 
         .hidden {
@@ -229,12 +251,25 @@
         }
 
         @media(max-width: 576px) {
+            .main-container {
+                padding: 30px 22px;
+            }
+
             .birthday-card {
                 padding: 35px 20px;
             }
 
             .message {
                 padding: 20px 15px;
+            }
+
+            .heart {
+                font-size: 16px;
+                animation-name: floatUpMobile;
+            }
+
+            .birthday-icons {
+                gap: 14px;
             }
         }
 
@@ -330,8 +365,11 @@
                 With lots of love ❤️
             </div>
 
-            <div class="mt-3 fs-3">
-                🌹 🎁 🦋 🌸
+            <div class="birthday-icons" aria-label="Roses, a gift, a butterfly and flowers">
+                <span aria-hidden="true">🌹</span>
+                <span aria-hidden="true">🎁</span>
+                <span aria-hidden="true">🦋</span>
+                <span aria-hidden="true">🌸</span>
             </div>
 
             <button class="surprise-btn" type="button" onclick="sendMoreLove()">
@@ -400,9 +438,13 @@
             Math.floor(Math.random() * symbols.length)
         ];
 
-        heart.style.left = Math.random() * 100 + "vw";
+        const isMobile = window.innerWidth <= 576;
+        const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+        heart.style.left = isMobile
+            ? (Math.random() < 0.5 ? 2 : viewportWidth - 22) + "px"
+            : Math.max(8, Math.random() * (window.innerWidth - 44)) + "px";
         heart.style.animationDuration = (3 + Math.random() * 4) + "s";
-        heart.style.fontSize = (15 + Math.random() * 20) + "px";
+        heart.style.fontSize = (isMobile ? 13 : 15) + Math.random() * (isMobile ? 3 : 16) + "px";
 
         document.body.appendChild(heart);
 
