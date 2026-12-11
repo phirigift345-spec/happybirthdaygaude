@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Gaudensia ❤️</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a0615, #4b1238, #190b24);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .birthday-card {
+            max-width: 650px;
+            width: 100%;
+            padding: 45px 30px;
+            text-align: center;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 25px;
+            box-shadow: 0 15px 60px rgba(0,0,0,0.4);
+            animation: appear 1.5s ease;
+        }
+
+        .small-heading {
+            color: #ffb6d5;
+            letter-spacing: 5px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .name {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(55px, 12vw, 90px);
+            color: #ffb6d5;
+            margin: 15px 0;
+            text-shadow: 0 0 25px rgba(255,105,180,0.5);
+        }
+
+        .cake {
+            font-size: 65px;
+            margin: 15px 0;
+            animation: bounce 2s infinite;
+        }
+
+        .intro {
+            color: #f8dce9;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .surprise-btn {
+            margin-top: 25px;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #ff4f9a, #ff91bd);
+            color: white;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 25px rgba(255,79,154,0.4);
+            transition: 0.3s;
+        }
+
+        .surprise-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 5px 35px rgba(255,79,154,0.7);
+        }
+
+        .message {
+            display: none;
+            margin-top: 35px;
+            padding: 25px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 20px;
+            border: 1px solid rgba(255,182,213,0.3);
+            animation: appear 1s ease;
+        }
+
+        .message h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 43px;
+            color: #ffb6d5;
+        }
+
+        .message p {
+            color: #ffeaf3;
+            font-size: 14px;
+            line-height: 2;
+            margin-top: 15px;
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            color: #ffb6d5;
+            font-size: 32px;
+            margin-top: 20px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 11px;
+            color: #d9a8c0;
+            letter-spacing: 2px;
+        }
+
+        /* Floating hearts */
+
+        .heart {
+            position: fixed;
+            bottom: -30px;
+            color: #ff80b5;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .sparkle {
+            color: #ffd1e5;
+            font-size: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media(max-width: 576px) {
+            .birthday-card {
+                padding: 35px 20px;
+            }
+
+            .message {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-container">
+    <div class="birthday-card">
+
+        <div class="small-heading">
+            A Special Day • A Special Person
+        </div>
+
+        <div class="cake">🎂</div>
+
+        <h1 class="name">Gaudensia</h1>
+
+        <h3 class="fw-semibold">
+            Happy Birthday! ❤️
+        </h3>
+
+        <p class="intro mt-3">
+            Today is not just another day.
+            It is a celebration of someone wonderful.
+            Someone whose presence makes the world
+            a little more beautiful.
+        </p>
+
+        <p class="sparkle">✨ 💕 ✨</p>
+
+        <button class="surprise-btn" onclick="openSurprise()">
+            Open Your Surprise ❤️
+        </button>
+
+        <div class="message" id="birthdayMessage">
+
+            <h2>Dear Gaudensia...</h2>
+
+            <p>
+                On your special day, I just want you to know
+                how truly special you are.
+                <br><br>
+
+                May this new chapter of your life bring you
+                endless happiness, beautiful memories,
+                genuine love and countless reasons to smile.
+                <br><br>
+
+                May every dream you carry in your heart
+                find its way into reality. May doors of
+                opportunity open for you, may your efforts
+                bear beautiful fruits, and may you always
+                find strength even on the difficult days.
+                <br><br>
+
+                Never forget how valuable you are.
+                You deserve beautiful things, peaceful days,
+                sincere people and a life filled with purpose.
+                <br><br>
+
+                I hope you never stop believing in yourself,
+                chasing your dreams and being the amazing
+                person you are.
+                <br><br>
+
+                May God bless you, protect you, guide your
+                steps and grant you many more beautiful
+                years filled with good health, grace and
+                unforgettable moments.
+                <br><br>
+
+                Today, tomorrow and always, may life give
+                you a thousand reasons to smile.
+                <br><br>
+
+                <strong>
+                    Happy Birthday once again, Gaudensia.
+                    You deserve the very best that life has
+                    to offer. ❤️
+                </strong>
+            </p>
+
+            <div class="signature">
+                With lots of love ❤️
+            </div>
+
+            <div class="mt-3 fs-3">
+                🌹 🎁 🦋 🌸
+            </div>
+
+        </div>
+
+        <div class="footer">
+            MADE WITH ❤️ JUST FOR GAUDENSIA
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+    function openSurprise() {
+        const message = document.getElementById("birthdayMessage");
+        const button = document.querySelector(".surprise-btn");
+
+        if (message.style.display === "block") {
+            return;
+        }
+
+        message.style.display = "block";
+
+        button.innerHTML = "A Special Wish Just For You ❤️";
+        button.disabled = true;
+
+        // Create birthday confetti
+        for (let i = 0; i < 70; i++) {
+            setTimeout(createHeart, i * 40);
+        }
+
+        // Smoothly reveal the message
+        setTimeout(() => {
+            message.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        }, 200);
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+
+        const symbols = ["❤️", "💕", "💖", "🌸", "✨", "💗"];
+
+        heart.className = "heart";
+        heart.innerHTML = symbols[
+            Math.floor(Math.random() * symbols.length)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+        heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 7000);
+    }
+
+    // Gentle floating hearts in the background
+    setInterval(createHeart, 900);
+
+</script>
+
+</body>
+</html>
