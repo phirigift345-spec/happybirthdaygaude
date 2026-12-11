@@ -20,10 +20,24 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #1a0615, #4b1238, #190b24);
+            background:
+                radial-gradient(ellipse at 12% 18%, rgba(255, 91, 178, 0.3), transparent 34%),
+                radial-gradient(ellipse at 88% 82%, rgba(130, 94, 255, 0.35), transparent 38%),
+                linear-gradient(135deg, #200b45, #761b69 52%, #291052);
             color: white;
             min-height: 100vh;
             overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.25;
+            background-image: radial-gradient(#fff 1px, transparent 1px);
+            background-size: 34px 34px;
         }
 
         .main-container {
@@ -41,16 +55,16 @@
             width: 100%;
             padding: 45px 30px;
             text-align: center;
-            background: rgba(255,255,255,0.08);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 25px;
-            box-shadow: 0 15px 60px rgba(0,0,0,0.4);
+            background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.07));
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 30px;
+            box-shadow: 0 20px 70px rgba(11,0,35,0.48), 0 0 45px rgba(255,105,180,0.14);
             animation: appear 1.5s ease;
         }
 
         .small-heading {
-            color: #ffb6d5;
+            color: #ffd2ef;
             letter-spacing: 5px;
             font-size: 12px;
             text-transform: uppercase;
@@ -59,9 +73,12 @@
         .name {
             font-family: 'Great Vibes', cursive;
             font-size: clamp(55px, 12vw, 90px);
-            color: #ffb6d5;
+            background: linear-gradient(90deg, #ffc4e5, #fff4ad, #c8c0ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             margin: 15px 0;
-            text-shadow: 0 0 25px rgba(255,105,180,0.5);
+            filter: drop-shadow(0 0 16px rgba(255,105,180,0.45));
         }
 
         .cake {
@@ -81,33 +98,43 @@
             padding: 14px 32px;
             border: none;
             border-radius: 50px;
-            background: linear-gradient(45deg, #ff4f9a, #ff91bd);
+            background: linear-gradient(100deg, #ff4f9a, #ff8cbb 48%, #a879ff);
             color: white;
             font-weight: 600;
             letter-spacing: 1px;
-            box-shadow: 0 5px 25px rgba(255,79,154,0.4);
-            transition: 0.3s;
+            box-shadow: 0 8px 28px rgba(255,79,154,0.4);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
         }
 
         .surprise-btn:hover {
-            transform: scale(1.08);
-            box-shadow: 0 5px 35px rgba(255,79,154,0.7);
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 10px 35px rgba(255,79,154,0.65);
+        }
+
+        .surprise-btn:focus-visible {
+            outline: 3px solid #fff4ad;
+            outline-offset: 4px;
+        }
+
+        .surprise-btn:disabled {
+            cursor: default;
         }
 
         .message {
             display: none;
             margin-top: 35px;
             padding: 25px;
-            background: rgba(255,255,255,0.08);
-            border-radius: 20px;
-            border: 1px solid rgba(255,182,213,0.3);
+            background: linear-gradient(145deg, rgba(255,255,255,0.13), rgba(255,255,255,0.06));
+            border-radius: 22px;
+            border: 1px solid rgba(255,205,235,0.35);
             animation: appear 1s ease;
         }
 
         .message h2 {
             font-family: 'Great Vibes', cursive;
             font-size: 43px;
-            color: #ffb6d5;
+            color: #ffd2ef;
         }
 
         .message p {
@@ -143,11 +170,37 @@
             animation: floatUp linear forwards;
         }
 
+        .birthday-cheer {
+            position: fixed;
+            bottom: -70px;
+            left: 50%;
+            z-index: 3;
+            max-width: min(90vw, 460px);
+            padding: 12px 20px;
+            border: 1px solid rgba(255,255,255,0.45);
+            border-radius: 999px;
+            background: linear-gradient(100deg, rgba(255,79,154,0.96), rgba(140,90,255,0.96));
+            box-shadow: 0 8px 35px rgba(24,0,48,0.35);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            pointer-events: none;
+            transform: translateX(-50%);
+            animation: cheerUp 4.8s ease-out forwards;
+        }
+
         @keyframes floatUp {
             to {
                 transform: translateY(-110vh) rotate(360deg);
                 opacity: 0;
             }
+        }
+
+        @keyframes cheerUp {
+            0% { opacity: 0; transform: translate(-50%, 0) scale(0.85); }
+            12%, 70% { opacity: 1; }
+            100% { opacity: 0; transform: translate(-50%, -105vh) scale(1.05); }
         }
 
         @keyframes appear {
@@ -184,6 +237,14 @@
                 padding: 20px 15px;
             }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 </head>
 
@@ -213,7 +274,7 @@
 
         <p class="sparkle">✨ 💕 ✨</p>
 
-        <button class="surprise-btn" onclick="openSurprise()">
+        <button class="surprise-btn" type="button" onclick="openSurprise()">
             Open Your Surprise ❤️
         </button>
 
@@ -273,6 +334,10 @@
                 🌹 🎁 🦋 🌸
             </div>
 
+            <button class="surprise-btn" type="button" onclick="sendMoreLove()">
+                Send Me More Birthday Love 💌
+            </button>
+
         </div>
 
         <div class="footer">
@@ -289,6 +354,7 @@
         const button = document.querySelector(".surprise-btn");
 
         if (message.style.display === "block") {
+            celebrate();
             return;
         }
 
@@ -297,10 +363,7 @@
         button.innerHTML = "A Special Wish Just For You ❤️";
         button.disabled = true;
 
-        // Create birthday confetti
-        for (let i = 0; i < 70; i++) {
-            setTimeout(createHeart, i * 40);
-        }
+        celebrate();
 
         // Smoothly reveal the message
         setTimeout(() => {
@@ -311,13 +374,29 @@
         }, 200);
     }
 
+    function sendMoreLove() {
+        celebrate();
+    }
+
+    function celebrate() {
+        const cheer = document.createElement("div");
+        cheer.className = "birthday-cheer";
+        cheer.textContent = "Happy Birthday to the prettiest girl! You are so loved 💖";
+        document.body.appendChild(cheer);
+        setTimeout(() => cheer.remove(), 5000);
+
+        for (let i = 0; i < 36; i++) {
+            setTimeout(createHeart, i * 45);
+        }
+    }
+
     function createHeart() {
         const heart = document.createElement("div");
 
-        const symbols = ["❤️", "💕", "💖", "🌸", "✨", "💗"];
+        const symbols = ["❤️", "💕", "💖", "🌸", "✨", "💗", "🦋", "🥰"];
 
         heart.className = "heart";
-        heart.innerHTML = symbols[
+        heart.textContent = symbols[
             Math.floor(Math.random() * symbols.length)
         ];
 
